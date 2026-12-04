@@ -1,0 +1,247 @@
+{
+  "series": "scripts/step-test.json",
+  "header": {
+    "name": "Rishikesh Kallapally",
+    "lead": "Backend and full-stack developer working in Java, Spring Boot and React.",
+    "sub": "Final-year B.Tech in Electronics and Instrumentation Engineering at NIT Silchar, graduating in 2027. I also work on embedded C and control systems.",
+    "caption": [
+      "Step test on an unstable process with dead time, from RL_PID.",
+      "Grey: best fixed PID. Blue: PID retuned online by a PPO agent."
+    ],
+    "alt": "Rishikesh Kallapally. Backend and full-stack developer working in Java, Spring Boot and React. Final-year B.Tech in Electronics and Instrumentation Engineering at NIT Silchar, graduating in 2027. Beside it, a step-test plot from RL_PID: the best fixed PID overshoots and settles slowly, while the PID retuned online by a PPO agent settles sooner."
+  },
+  "sections": [
+    {
+      "id": "software",
+      "title": "Software",
+      "note": "Backend, full-stack and data projects."
+    },
+    {
+      "id": "embedded",
+      "title": "Embedded and control",
+      "note": "Firmware and controllers for ARM Cortex-M4 microcontrollers."
+    },
+    {
+      "id": "toolkit",
+      "title": "Tools",
+      "note": "What I have used in the projects above."
+    }
+  ],
+  "entries": [
+    {
+      "id": "placement-prep",
+      "name": "placement-prep",
+      "meta": "Full stack with AI features, 2026",
+      "what": "A campus placement platform for students, recruiters and the placement cell. Students see only the drives they qualify for, track each application, and get AI feedback on their resume against the job description.",
+      "spec": [
+        [
+          "Tests",
+          "342 passing"
+        ],
+        [
+          "REST endpoints",
+          "36"
+        ],
+        [
+          "Access",
+          "JWT with four roles"
+        ],
+        [
+          "Search",
+          "pgvector and full-text"
+        ],
+        [
+          "AI",
+          "Resume feedback, tool calling"
+        ]
+      ],
+      "stack": "Java 21, Spring Boot 4, Spring Security, Spring AI, PostgreSQL, pgvector, React 19, TypeScript, Docker",
+      "alt": "placement-prep, full stack with AI features, 2026. A campus placement platform for students, recruiters and the placement cell. Tests: 342 passing. REST endpoints: 36. Access: JWT, four roles. Search: pgvector with PostgreSQL full-text. AI: resume feedback and a tool-calling assistant. Java 21, Spring Boot 4, Spring AI, PostgreSQL, React 19, TypeScript."
+    },
+    {
+      "id": "product-catalog",
+      "name": "product-catalog-service",
+      "meta": "Backend and storefront, 2026",
+      "what": "A product catalog API with a React storefront. Search indexes were chosen from measured query plans on 100,000 products, and product details are cached in Redis.",
+      "spec": [
+        [
+          "Cached reads",
+          "About 3.3× faster"
+        ],
+        [
+          "Redis outage",
+          "Falls back to MySQL"
+        ],
+        [
+          "Tests",
+          "110 backend, 39 frontend"
+        ],
+        [
+          "Status",
+          "Phase 13 of 16"
+        ]
+      ],
+      "stack": "Java 21, Spring Boot 4, Spring Data JPA, MySQL, Redis, Flyway, React, TypeScript, Docker Compose",
+      "alt": "product-catalog-service, backend and storefront, 2026. A product catalog API with a React storefront; indexes chosen from measured query plans on 100,000 products, product details cached in Redis. Cached reads about 3.3 times faster than MySQL alone. Falls back to MySQL if Redis fails. 110 backend and 39 frontend tests. Phase 13 of 16."
+    },
+    {
+      "id": "hotel-rate-comparator",
+      "name": "hotel-rate-comparator",
+      "meta": "Backend workflow, 2026",
+      "what": "Searches two hotel suppliers in parallel and returns the cheapest rate. A Temporal workflow handles slow and failing suppliers, retries and cancellation.",
+      "spec": [
+        [
+          "Time limit",
+          "5 s per supplier"
+        ],
+        [
+          "Retries",
+          "3 attempts with backoff"
+        ],
+        [
+          "Equal prices",
+          "Supplier A wins"
+        ],
+        [
+          "Tests",
+          "Run on a real Temporal server"
+        ]
+      ],
+      "stack": "TypeScript, Node.js, Express, Temporal, React, Vite, Jest, Vitest",
+      "alt": "hotel-rate-comparator, backend workflow, 2026. Searches two hotel suppliers in parallel and returns the cheapest rate; a Temporal workflow handles slow and failing suppliers, retries and cancellation. 5 seconds per supplier, 3 attempts with backoff, ties go to supplier A, workflow tests on a real Temporal server."
+    },
+    {
+      "id": "olist",
+      "name": "olist-customer-experience-analytics",
+      "meta": "Data analysis, 2026",
+      "what": "An analysis of what is linked with unhappy customers on a Brazilian marketplace, using 99,441 real orders. Cleaned in PostgreSQL, analysed in SQL and Python, and summarised in Power BI.",
+      "spec": [
+        [
+          "Late orders",
+          "Unhappy 2.10× as often"
+        ],
+        [
+          "Unhappy buyers",
+          "Reorder 0.74× as often"
+        ],
+        [
+          "Seller pilot",
+          "5 of 24 sellers, chosen with PuLP"
+        ],
+        [
+          "Dashboard",
+          "Power BI, three pages"
+        ]
+      ],
+      "stack": "SQL, PostgreSQL, Python, pandas, SciPy, PuLP, Power BI, Excel",
+      "alt": "olist-customer-experience-analytics, data analysis, 2026. What is linked with unhappy customers on a Brazilian marketplace, using 99,441 real orders, in PostgreSQL, SQL, Python and Power BI. Late orders were unhappy 2.10 times as often; unhappy customers reorder 0.74 times as often; a PuLP model picks 5 of 24 sellers for a pilot; three-page Power BI dashboard."
+    },
+    {
+      "id": "rl-pid",
+      "name": "RL_PID",
+      "meta": "Final-year team project, 2026",
+      "what": "A PPO agent that retunes a PID controller while it runs. It beats published tuning rules and the original paper's agent on three unstable processes, and it runs on an STM32F407.",
+      "spec": [
+        [
+          "Test case",
+          "Hardest process, 5 seeds"
+        ],
+        [
+          "Overshoot",
+          "33.1% (paper: 99.7%)"
+        ],
+        [
+          "ISE",
+          "1.17 (paper: 11.27)"
+        ],
+        [
+          "On the chip",
+          "45 KB flash, 3.7 KB RAM"
+        ]
+      ],
+      "stack": "Python, PyTorch, Stable-Baselines3, C, STM32F407, Renode",
+      "alt": "RL_PID, final-year team project, 2026. A PPO agent that retunes a PID controller while it runs, tested on three unstable processes; it beats published tuning rules and the original paper's agent and runs on an STM32F407. On the hardest process: overshoot 33.1 percent against 99.7, ISE 1.17 against 11.27, averaged over 5 seeds. About 45 KB of flash and 3.7 KB of RAM."
+    },
+    {
+      "id": "edgemind",
+      "name": "EdgeMind",
+      "meta": "Research internship, SN Bose program, NIT Silchar, May to July 2026",
+      "what": "Vibration fault detection that runs on the microcontroller. An on-chip FFT turns accelerometer data into features, and a decision tree trained in Python and exported to C classifies each window.",
+      "spec": [
+        [
+          "Board",
+          "STM32F407, LIS3DSH"
+        ],
+        [
+          "Features",
+          "256-point FFT, CMSIS-DSP"
+        ],
+        [
+          "Classifier",
+          "Decision tree in C"
+        ],
+        [
+          "Code",
+          "Not public yet"
+        ]
+      ],
+      "stack": "C, STM32 HAL, CMSIS-DSP, Python, scikit-learn, SciPy",
+      "alt": "EdgeMind, research internship, SN Bose program, NIT Silchar, May to July 2026. Vibration fault detection on an STM32F407: an on-chip 256-point FFT and a decision tree exported to plain C. Code not public yet."
+    },
+    {
+      "id": "kestrel",
+      "name": "kestrel-rtos",
+      "meta": "Personal project, 2026",
+      "what": "A small real-time operating system for ARM Cortex-M4, written from scratch in C and assembly, with isolated tasks and a runtime for int8 neural networks.",
+      "spec": [
+        [
+          "Scheduling",
+          "Preemptive, 32 priorities"
+        ],
+        [
+          "Isolation",
+          "MPU, unprivileged tasks"
+        ],
+        [
+          "int8 CNN",
+          "98.33%, same as float"
+        ],
+        [
+          "Tests",
+          "24 on-target, QEMU in CI"
+        ]
+      ],
+      "stack": "C, Thumb-2 assembly, Cortex-M4, QEMU, GitHub Actions",
+      "alt": "kestrel-rtos, personal project, 2026. A small real-time operating system for ARM Cortex-M4 in C and assembly, with isolated tasks and an int8 neural-network runtime. Preemptive scheduling with 32 priority levels, MPU isolation, an int8 CNN at 98.33 percent accuracy, 24 on-target tests in QEMU."
+    }
+  ],
+  "toolkit": {
+    "alt": "Tools. Languages: Java, C, C++, Python, TypeScript, SQL. Backend: Spring Boot, Spring Security, Spring AI, Spring Data JPA, Flyway, Node.js, Express, Temporal. Frontend: React, Vite, Tailwind CSS, Vitest, Testing Library. Data and ML: PostgreSQL, pgvector, MySQL, Redis, pandas, SciPy, Power BI, PyTorch, scikit-learn. Embedded: STM32, CMSIS-DSP, STM32 HAL, QEMU, Renode. Engineering: Git, Docker, GitHub Actions, nginx, JUnit, Testcontainers, Postman.",
+    "rows": [
+      [
+        "Languages",
+        "Java, C, C++, Python, TypeScript, SQL"
+      ],
+      [
+        "Backend",
+        "Spring Boot, Spring Security, Spring AI, Spring Data JPA, Flyway, Node.js, Express, Temporal"
+      ],
+      [
+        "Frontend",
+        "React, Vite, Tailwind CSS, Vitest, Testing Library"
+      ],
+      [
+        "Data and ML",
+        "PostgreSQL, pgvector, MySQL, Redis, pandas, SciPy, Power BI, PyTorch, scikit-learn"
+      ],
+      [
+        "Embedded",
+        "STM32 (Cortex-M4), CMSIS-DSP, STM32 HAL, QEMU, Renode"
+      ],
+      [
+        "Engineering",
+        "Git, Docker, GitHub Actions, nginx, JUnit, Testcontainers, Postman"
+      ]
+    ]
+  }
+}
