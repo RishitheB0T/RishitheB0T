@@ -92,3 +92,5 @@
 <br />
 
 <p>Open to software engineering internships and full-time roles.</p>
+
+<p><sub><code>git commit -m "final_v2_FINAL"</code></sub></p>

@@ -68,6 +68,8 @@ parts += [
     "",
     "<p>Open to software engineering internships and full-time roles.</p>",
     "",
+    '<p><sub><code>git commit -m "final_v2_FINAL"</code></sub></p>',
+    "",
 ]
 out.write_text("\n".join(parts))
 print("ok")
