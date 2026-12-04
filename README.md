@@ -1,6 +1,6 @@
 <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg" />
-    <img src="./assets/header-light.svg" width="100%" alt="Rishikesh Kallapally. Backend and full-stack developer working in Java, Spring Boot and React. Final-year B.Tech in Electronics and Instrumentation Engineering at NIT Silchar, graduating in 2027. Beside it, a step-test plot from RL_PID: the best fixed PID overshoots and settles slowly, while the PID retuned online by a PPO agent settles sooner." />
+    <img src="./assets/header-light.svg" width="100%" alt="Rishikesh Kallapally. Backend and full-stack developer working in Java, Spring Boot and React. Final-year B.Tech in Electronics and Instrumentation Engineering at NIT Silchar, graduating in 2027. Beside it, a slowly turning yin-yang inside an instrument dial: one half carries lines of code, the other circuit traces." />
   </picture>
 
 <p>

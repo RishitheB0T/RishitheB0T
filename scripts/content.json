@@ -4,11 +4,7 @@
     "name": "Rishikesh Kallapally",
     "lead": "Backend and full-stack developer working in Java, Spring Boot and React.",
     "sub": "Final-year B.Tech in Electronics and Instrumentation Engineering at NIT Silchar, graduating in 2027. I also work on embedded C and control systems.",
-    "caption": [
-      "Step test on an unstable process with dead time, from RL_PID.",
-      "Grey: best fixed PID. Blue: PID retuned online by a PPO agent."
-    ],
-    "alt": "Rishikesh Kallapally. Backend and full-stack developer working in Java, Spring Boot and React. Final-year B.Tech in Electronics and Instrumentation Engineering at NIT Silchar, graduating in 2027. Beside it, a step-test plot from RL_PID: the best fixed PID overshoots and settles slowly, while the PID retuned online by a PPO agent settles sooner."
+    "alt": "Rishikesh Kallapally. Backend and full-stack developer working in Java, Spring Boot and React. Final-year B.Tech in Electronics and Instrumentation Engineering at NIT Silchar, graduating in 2027. Beside it, a slowly turning yin-yang inside an instrument dial: one half carries lines of code, the other circuit traces."
   },
   "sections": [
     {
@@ -104,7 +100,7 @@
         ],
         [
           "Tests",
-          "Run on a real Temporal server"
+          "On a real Temporal server"
         ]
       ],
       "stack": "TypeScript, Node.js, Express, Temporal, React, Vite, Jest, Vitest",
@@ -126,7 +122,7 @@
         ],
         [
           "Seller pilot",
-          "5 of 24 sellers, chosen with PuLP"
+          "5 of 24 sellers, via PuLP"
         ],
         [
           "Dashboard",
@@ -160,7 +156,8 @@
         ]
       ],
       "stack": "Python, PyTorch, Stable-Baselines3, C, STM32F407, Renode",
-      "alt": "RL_PID, final-year team project, 2026. A PPO agent that retunes a PID controller while it runs, tested on three unstable processes; it beats published tuning rules and the original paper's agent and runs on an STM32F407. On the hardest process: overshoot 33.1 percent against 99.7, ISE 1.17 against 11.27, averaged over 5 seeds. About 45 KB of flash and 3.7 KB of RAM."
+      "alt": "RL_PID, final-year team project, 2026. A PPO agent that retunes a PID controller while it runs, tested on three unstable processes; it beats published tuning rules and the original paper's agent and runs on an STM32F407. On the hardest process: overshoot 33.1 percent against 99.7, ISE 1.17 against 11.27, averaged over 5 seeds. About 45 KB of flash and 3.7 KB of RAM.",
+      "plot": "Step test on the process with dead time. Grey: best fixed PID. Blue: PID retuned online by the PPO agent."
     },
     {
       "id": "edgemind",

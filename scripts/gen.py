@@ -18,9 +18,9 @@ SANS = FONTS / "ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2"
 
 THEMES = {
     "light": dict(ink="#1F2328", muted="#59636E", rule="#D1D9E0", grid="#EEF1F4",
-                  accent="#2B5A86", ref="#A2AAB3"),
+                  accent="#2B5A86", ref="#A2AAB3", yyfill="#2B5A86", yypaper="#FFFFFF", lit="#5D80A1"),
     "dark": dict(ink="#E6EDF3", muted="#9198A1", rule="#30363D", grid="#1C2128",
-                 accent="#82AEDB", ref="#5C6570"),
+                 accent="#82AEDB", ref="#5C6570", yyfill="#5D8DBC", yypaper="#0D1117", lit="#698AAC"),
 }
 W = 900
 
@@ -116,28 +116,78 @@ class Svg:
                ".t{font-family:'PX','Helvetica Neue',Arial,sans-serif}",
                f".ink{{fill:{c['ink']}}}.mut{{fill:{c['muted']}}}.acc{{fill:{c['accent']}}}",
                f".rule{{stroke:{c['rule']}}}.grid{{stroke:{c['grid']}}}",
-               f".tr{{stroke:{c['accent']}}}.ref{{stroke:{c['ref']}}}.refT{{fill:{c['ref']}}}"]
-        body = "\n".join(self.parts)
+               f".tr{{stroke:{c['accent']}}}.ref{{stroke:{c['ref']}}}.refT{{fill:{c['ref']}}}",
+               f".yyf{{fill:{c['yyfill']}}}.yyp{{fill:{c['yypaper']}}}.yyps{{stroke:{c['yypaper']}}}"
+               f".yyr{{stroke:{c['yyfill']}}}",
+               # motion: the mark draws itself once, traces draw once; the mark then turns slowly (SMIL)
+               "@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}"
+               "@keyframes fade{from{opacity:0}to{opacity:1}}"
+               ".draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.8s .15s cubic-bezier(.35,0,.2,1) forwards}"
+               ".draw2{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.8s .5s cubic-bezier(.35,0,.2,1) forwards}"
+               ".fadein{opacity:0;animation:fade 1.4s .7s ease-out forwards}"
+               ".fadein2{opacity:0;animation:fade 1.2s .2s ease-out forwards}"
+               "@media (prefers-reduced-motion:reduce){.draw,.draw2{stroke-dashoffset:0;animation:none}"
+               ".fadein,.fadein2{opacity:1;animation:none}}"]
+        body = "\n".join(self.parts).replace("{{LIT}}", c["lit"])
         return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{self.h}" '
                 f'viewBox="0 0 {W} {self.h}" role="img" aria-label="{esc(self.title)}">\n'
                 f'<title>{esc(self.title)}</title>\n<style>{"".join(css)}</style>\n{body}\n</svg>\n')
 
 
 # ---------- panels ----------
-def header(d, series):
-    s = Svg(292, d["alt"])
-    s.text(0, 64, d["name"], 50, "ink", serif=True, weight=430)
-    y = 112
-    for line in wrap(d["lead"], 19, 430):
-        s.text(0, y, line, 19, "ink")
-        y += 29
-    y += 6
-    for line in wrap(d["sub"], 15.5, 430):
-        s.text(0, y, line, 15.5, "mut")
-        y += 24
+YY = json.loads((Path(__file__).parent / "yinyang.json").read_text())
 
-    # the plot: an unstable process with dead time, step at t = 0.1 s
-    px, py, pw, ph = 516, 22, 384, 196
+
+def yinyang(s, cx, cy, scale, uid):
+    """The mark: the two halves start apart and come together, the dial's ticks fill in like a gauge,
+    the ring closes, then the whole mark turns very slowly. GitHub shows SVG images without scripts,
+    so this plays once when the image loads (SMIL), instead of following the scroll as on the site."""
+    import math
+    R = YY["R"]
+    t0, dur = 0.4, 2.6          # assembly starts at t0 and takes dur seconds
+    off = 26
+    ease = 'calcMode="spline" keyTimes="0;1" keySplines="0.65 0 0.35 1" fill="freeze"'
+    s.raw(f'<g transform="translate({cx},{cy}) scale({scale})">')
+    ticks = []
+    for i, (a, r1, r2) in enumerate(YY["ticks"]):
+        x1, y1 = math.sin(math.radians(a)) * r1, -math.cos(math.radians(a)) * r1
+        x2, y2 = math.sin(math.radians(a)) * r2, -math.cos(math.radians(a)) * r2
+        begin = t0 + dur * i / len(YY["ticks"])
+        ticks.append(f'<line x1="{x1:.2f}" y1="{y1:.2f}" x2="{x2:.2f}" y2="{y2:.2f}" class="rule" '
+                     f'stroke-width="{1.1 if r2 > 121 else 0.8}"><animate attributeName="stroke" to="{{{{LIT}}}}" '
+                     f'begin="{begin:.2f}s" dur="0.3s" fill="freeze"/></line>')
+    s.raw('<g>' + "".join(ticks) + '</g>')
+    s.raw(f'<defs><clipPath id="h{uid}"><path d="{YY["half"]}"/></clipPath>'
+          f'<clipPath id="o{uid}"><path d="{YY["other"]}"/></clipPath></defs>')
+    # slow turn, once the halves have met
+    s.raw(f'<g><animateTransform attributeName="transform" type="rotate" from="0" to="360" '
+          f'begin="{t0 + dur + 0.4:.1f}s" dur="160s" repeatCount="indefinite"/>')
+    s.raw(f'<g transform="rotate(-150)"><animateTransform attributeName="transform" type="rotate" from="-150" to="0" '
+          f'begin="{t0}s" dur="{dur}s" {ease}/>')
+    bars = "".join(f'<rect x="{x}" y="{y}" width="{w}" height="{YY["barH"]}" rx="1.5"/>' for x, y, w in YY["bars"])
+    traces = "".join(f'<path d="{p}"/>' for p in YY["traces"])
+    vias = "".join(f'<circle cx="{x}" cy="{y}" r="1.8"/>' for x, y in YY["vias"])
+    # the plain half, with lines of code
+    s.raw(f'<g transform="translate({-off} {-off * 0.3:.1f})"><animateTransform attributeName="transform" '
+          f'type="translate" from="{-off} {-off * 0.3:.1f}" to="0 0" begin="{t0}s" dur="{dur}s" {ease}/>'
+          f'<path d="{YY["other"]}" class="yyp yyr" stroke-width="1.2"/>'
+          f'<g clip-path="url(#o{uid})"><g class="yyf" opacity="0.2">{bars}</g></g>'
+          f'<circle cx="{YY["dotDark"][0]}" cy="{YY["dotDark"][1]}" r="{YY["dotR"]}" class="yyf"/></g>')
+    # the filled half, with circuit traces
+    s.raw(f'<g transform="translate({off} {off * 0.3:.1f})"><animateTransform attributeName="transform" '
+          f'type="translate" from="{off} {off * 0.3:.1f}" to="0 0" begin="{t0}s" dur="{dur}s" {ease}/>'
+          f'<path d="{YY["half"]}" class="yyf"/>'
+          f'<g clip-path="url(#h{uid})"><g class="yyps" stroke-opacity="0.3" stroke-width="0.9" fill="none">{traces}</g>'
+          f'<g class="yyp" fill-opacity="0.45">{vias}</g></g>'
+          f'<circle cx="{YY["dotLight"][0]}" cy="{YY["dotLight"][1]}" r="{YY["dotR"]}" class="yyp"/></g>')
+    # the ring closes when they meet
+    s.raw(f'<circle r="{R}" fill="none" class="yyr" stroke-width="1.3" opacity="0">'
+          f'<animate attributeName="opacity" from="0" to="1" begin="{t0 + dur - 0.1:.1f}s" dur="0.8s" fill="freeze"/>'
+          f'</circle>')
+    s.raw('</g></g></g>')
+
+
+def plot(s, px, py, pw, ph, series, labels=True):
     ymax = 2.4
     n = len(series["rl"])
     tmax = (n - 1) * series["dt"]
@@ -151,30 +201,39 @@ def header(d, series):
     for t in range(0, int(tmax) + 1, 2):
         xx = px + pw * t / tmax
         s.raw(f'<line x1="{xx:.1f}" y1="{py}" x2="{xx:.1f}" y2="{py + ph}" class="grid" stroke-width="1"/>')
-    for v in (0, 0.5, 1.5, 2.0):
+    for v in (0.5, 1.5, 2.0):
         s.raw(f'<line x1="{px}" y1="{Y(v):.1f}" x2="{px + pw}" y2="{Y(v):.1f}" class="grid" stroke-width="1"/>')
     s.raw(f'<line x1="{px}" y1="{Y(1):.1f}" x2="{px + pw}" y2="{Y(1):.1f}" class="ref" stroke-width="1" '
           f'stroke-dasharray="3 4"/>')
     s.raw(f'<line x1="{px}" y1="{Y(0):.1f}" x2="{px + pw}" y2="{Y(0):.1f}" class="rule" stroke-width="1"/>')
 
     def path(vals):
-        pts = [f"{X(i):.1f},{Y(v):.1f}" for i, v in enumerate(vals)]
-        return "M" + " L".join(pts)
+        return "M" + " L".join(f"{X(i):.1f},{Y(v):.1f}" for i, v in enumerate(vals))
 
-    s.raw(f'<path d="{path(series["fixed"])}" fill="none" class="ref" stroke-width="1.4" '
-          f'stroke-linejoin="round"/>')
-    s.raw(f'<path d="{path(series["rl"])}" fill="none" class="tr" stroke-width="2" '
-          f'stroke-linejoin="round" stroke-linecap="round"/>')
-    for t in (0, 4, 8, 12, 16):
-        if t <= tmax:
+    s.raw(f'<path d="{path(series["fixed"])}" fill="none" class="ref draw" stroke-width="1.4" '
+          f'stroke-linejoin="round" pathLength="1"/>')
+    s.raw(f'<path d="{path(series["rl"])}" fill="none" class="tr draw2" stroke-width="2" '
+          f'stroke-linejoin="round" stroke-linecap="round" pathLength="1"/>')
+    if labels:
+        for t in range(0, int(tmax) + 1, 4):
             xx = px + pw * t / tmax
             s.text(xx, py + ph + 18, f"{t} s", 11.5, "mut", anchor="middle" if t else "start")
-    s.text(px - 8, Y(1) + 4, "1", 11.5, "mut", anchor="end")
-    s.text(px - 8, Y(2) + 4, "2", 11.5, "mut", anchor="end")
-    cy = py + ph + 44
-    for line in d["caption"]:
-        s.text(px, cy, line, 12.5, "mut")
-        cy += 18
+        s.text(px - 8, Y(1) + 4, "1", 11.5, "mut", anchor="end")
+        s.text(px - 8, Y(2) + 4, "2", 11.5, "mut", anchor="end")
+
+
+def header(d, series):
+    s = Svg(300, d["alt"])
+    s.text(0, 92, d["name"], 50, "ink", serif=True, weight=430)
+    y = 140
+    for line in wrap(d["lead"], 19, 470):
+        s.text(0, y, line, 19, "ink")
+        y += 29
+    y += 6
+    for line in wrap(d["sub"], 15.5, 470):
+        s.text(0, y, line, 15.5, "mut")
+        y += 24
+    yinyang(s, 752, 150, 1.02, "hd")
     return s
 
 
@@ -202,6 +261,9 @@ def entry(d):
         rows.append((k, vl))
     right_h = sum(14 + 20 * len(vl) + 10 for _, vl in rows) - 14
     h = pad * 2 + max(left_h, right_h) + 2
+    body_h = h
+    if d.get("plot"):
+        h += 196
 
     s = Svg(int(h), d["alt"])
     s.raw(f'<rect x="0.5" y="0.5" width="{W - 1}" height="{h - 1:.0f}" rx="10" fill="none" class="rule" '
@@ -230,6 +292,11 @@ def entry(d):
         for j, line in enumerate(vl):
             s.text(rx + pcol, ty + j * 20, line, 14.5, "ink", weight=500 if j == 0 and d.get("bold_values") else 400)
         ry += row_h
+    if d.get("plot"):
+        s.raw(f'<line x1="{pad}" y1="{body_h - 8:.1f}" x2="{W - pad}" y2="{body_h - 8:.1f}" class="rule" '
+              f'stroke-width="1"/>')
+        plot(s, pad + 20, body_h + 14, W - pad * 2 - 20, 120, SERIES)
+        s.text(pad, body_h + 172, d["plot"], 12.5, "mut")
     return s
 
 
@@ -259,6 +326,8 @@ def main():
     out = Path(sys.argv[2])
     out.mkdir(parents=True, exist_ok=True)
     series = json.loads(Path(data["series"]).read_text())
+    global SERIES
+    SERIES = series
     panels = {"header": header(data["header"], series)}
     for sec in data["sections"]:
         panels[f'sec-{sec["id"]}'] = section(sec)
