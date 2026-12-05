@@ -18,9 +18,9 @@ SANS = FONTS / "ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2"
 
 THEMES = {
     "light": dict(ink="#1F2328", muted="#59636E", rule="#D1D9E0", grid="#EEF1F4",
-                  accent="#2B5A86", ref="#A2AAB3", yyfill="#2B5A86", yypaper="#FFFFFF", lit="#5D80A1"),
+                  accent="#2B5A86", ref="#A2AAB3", yyfill="#2B5A86", yypaper="#FFFFFF", lit="#5D80A1", yyo="0.11"),
     "dark": dict(ink="#E6EDF3", muted="#9198A1", rule="#30363D", grid="#1C2128",
-                 accent="#82AEDB", ref="#5C6570", yyfill="#5D8DBC", yypaper="#0D1117", lit="#698AAC"),
+                 accent="#82AEDB", ref="#5C6570", yyfill="#5D8DBC", yypaper="#0D1117", lit="#698AAC", yyo="0.2"),
 }
 W = 900
 
@@ -118,7 +118,7 @@ class Svg:
                f".rule{{stroke:{c['rule']}}}.grid{{stroke:{c['grid']}}}",
                f".tr{{stroke:{c['accent']}}}.ref{{stroke:{c['ref']}}}.refT{{fill:{c['ref']}}}",
                f".yyf{{fill:{c['yyfill']}}}.yyp{{fill:{c['yypaper']}}}.yyps{{stroke:{c['yypaper']}}}"
-               f".yyr{{stroke:{c['yyfill']}}}",
+               f".yyr{{stroke:{c['yyfill']}}}.yyo{{opacity:{c['yyo']}}}",
                # motion: the mark draws itself once, traces draw once; the mark then turns slowly (SMIL)
                "@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}"
                "@keyframes fade{from{opacity:0}to{opacity:1}}"
@@ -223,17 +223,20 @@ def plot(s, px, py, pw, ph, series, labels=True):
 
 
 def header(d, series):
+    """Name and two lines, centred, with the mark faint behind them."""
     s = Svg(300, d["alt"])
-    s.text(0, 92, d["name"], 50, "ink", serif=True, weight=430)
-    y = 140
-    for line in wrap(d["lead"], 19, 470):
-        s.text(0, y, line, 19, "ink")
+    s.raw('<g class="yyo">')
+    yinyang(s, W / 2, 150, 1.08, "hd")
+    s.raw('</g>')
+    s.text(W / 2, 112, d["name"], 52, "ink", serif=True, weight=430, anchor="middle")
+    y = 158
+    for line in wrap(d["lead"], 19, 700):
+        s.text(W / 2, y, line, 19, "ink", anchor="middle")
         y += 29
-    y += 6
-    for line in wrap(d["sub"], 15.5, 470):
-        s.text(0, y, line, 15.5, "mut")
+    y += 4
+    for line in wrap(d["sub"], 15.5, 600):
+        s.text(W / 2, y, line, 15.5, "mut", anchor="middle")
         y += 24
-    yinyang(s, 752, 150, 1.02, "hd")
     return s
 
 
