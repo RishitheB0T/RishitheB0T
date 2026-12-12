@@ -13,13 +13,20 @@
 
 <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/sec-embedded-dark.svg" />
-    <img src="./assets/sec-embedded-light.svg" width="100%" alt="Embedded software. C on ARM Cortex-M4 microcontrollers, from bare metal to a small real-time OS." />
+    <img src="./assets/sec-embedded-light.svg" width="100%" alt="Embedded software. C on ARM Cortex-M microcontrollers, from bare metal and CAN to a small real-time OS." />
   </picture>
 
 <a href="https://github.com/RishitheB0T/RL_PID">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/rl-pid-dark.svg" />
     <img src="./assets/rl-pid-light.svg" width="100%" alt="RL_PID, final-year team project, 2026. A reinforcement-learning PID controller running in C on an STM32F407: a small neural network retunes the PID gains while the loop runs, and it beats the original paper's agent on three unstable processes. Four agents fit in 109 KB of flash and 32 KB of RAM; one decision takes about 0.57 ms at 168 MHz; results on the chip match Python exactly; live control from the browser over SWD; on the hardest process, overshoot 33.1 percent against 99.7 for the paper's agent. Below, a step-test plot: grey is the best fixed PID, blue the PID retuned online by the agent." />
+  </picture>
+</a>
+
+<a href="https://github.com/RishitheB0T/virtual-ecu">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/virtual-ecu-dark.svg" />
+    <img src="./assets/virtual-ecu-light.svg" width="100%" alt="virtual-ecu, personal project, 2026. A virtual ECU in C: a controller on a 10 ms and 100 ms task scheduler talks to a plant model over a virtual CAN bus, with rest-bus simulation, FMU co-simulation and a live dashboard that flags anomalies. Cyclic 10 ms and 100 ms tasks, virtual CAN with a DBC database, driver, communication and application layers, FMI 2.0 FMUs, GitHub Actions and Jenkins pipelines." />
   </picture>
 </a>
 
@@ -32,6 +39,13 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/kestrel-dark.svg" />
     <img src="./assets/kestrel-light.svg" width="100%" alt="kestrel-rtos, personal project, 2026. A small real-time operating system for ARM Cortex-M4 in C and assembly, with isolated tasks and an int8 neural-network runtime. Preemptive scheduling with 32 priority levels, unprivileged tasks behind the MPU, mutexes with priority inheritance, an int8 CNN at 98.33 percent accuracy." />
+  </picture>
+</a>
+
+<a href="https://github.com/RishitheB0T/embedded-labs">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/embedded-labs-dark.svg" />
+    <img src="./assets/embedded-labs-light.svg" width="100%" alt="embedded-labs, personal project, 2026. Hands-on labs in embedded C: bare-metal Cortex-M firmware written on bare registers and run in QEMU, CAN on Linux, and ISO-TP and UDS diagnostics written from scratch. Startup code, linker script and drivers; UART, GPIO, SysTick, NVIC and SPI; SocketCAN, DBC decoding, ISO-TP and UDS; gdb, map files and optimisation levels." />
   </picture>
 </a>
 
@@ -99,7 +113,7 @@
 
 <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/toolkit-dark.svg" />
-    <img src="./assets/toolkit-light.svg" width="100%" alt="Tools. Embedded: ARM Cortex-M4 (STM32F407), bare-metal C, STM32 HAL, CMSIS-DSP, RTOS, UART, SWD, ARM GCC, QEMU, Renode. Languages: C, C++, Java, Python, TypeScript, SQL. Backend: Spring Boot, Spring Security, Spring AI, Node.js, Express, Temporal, PostgreSQL, MySQL, Redis. Frontend: React, Vite, Tailwind CSS. AI and data: PyTorch, Stable-Baselines3, scikit-learn, pandas, SciPy, pgvector, Power BI. Engineering: Git, Docker, GitHub Actions, nginx, JUnit, Postman. Fundamentals: Operating systems, computer architecture, data structures and algorithms, computer networks, DBMS." />
+    <img src="./assets/toolkit-light.svg" width="100%" alt="Tools. Embedded: ARM Cortex-M (STM32F407), bare-metal C, STM32 HAL, CMSIS-DSP, RTOS, UART, SPI, SWD, CAN (SocketCAN, DBC, ISO-TP, UDS), FMI co-simulation, ARM GCC, gdb, QEMU, Renode. Languages: C, C++, Java, Python, TypeScript, SQL. Backend: Spring Boot, Spring Security, Spring AI, Node.js, Express, Temporal, PostgreSQL, MySQL, Redis. Frontend: React, Vite, Tailwind CSS. AI and data: PyTorch, Stable-Baselines3, scikit-learn, pandas, SciPy, pgvector, Power BI. Engineering: Git, CMake, Docker, GitHub Actions, Jenkins, nginx, JUnit, Postman. Fundamentals: Operating systems, computer architecture, data structures and algorithms, computer networks, DBMS." />
   </picture>
 
 <br />

@@ -16,6 +16,8 @@ links = {
     "olist": REPO + "olist-customer-experience-analytics",
     "rl-pid": REPO + "RL_PID",
     "kestrel": REPO + "kestrel-rtos",
+    "virtual-ecu": REPO + "virtual-ecu",
+    "embedded-labs": REPO + "embedded-labs",
     "tiny-reasoner": REPO + "tiny-reasoner",
     "edgemind": None,
 }
@@ -48,7 +50,7 @@ def group(section, keys, after=None):
         parts += [after, ""]
 
 
-group("embedded", ["rl-pid", "edgemind", "kestrel"])
+group("embedded", ["rl-pid", "virtual-ecu", "edgemind", "kestrel", "embedded-labs"])
 group("fullstack", ["placement-prep", "product-catalog", "hotel-rate-comparator"])
 group("ai", ["tiny-reasoner", "olist"],
       "<p>\n  Also on GitHub:\n"
