@@ -16,6 +16,7 @@ links = {
     "olist": REPO + "olist-customer-experience-analytics",
     "rl-pid": REPO + "RL_PID",
     "kestrel": REPO + "kestrel-rtos",
+    "tiny-reasoner": REPO + "tiny-reasoner",
     "edgemind": None,
 }
 
@@ -35,28 +36,24 @@ parts = [
     '  <a href="https://www.linkedin.com/in/rishikesh-kallapally-b2683428a/">LinkedIn</a>&nbsp;&nbsp;&nbsp;&nbsp;\n'
     '  <a href="mailto:rishikeshkallapally@gmail.com">rishikeshkallapally@gmail.com</a>\n</p>',
     "",
-    "<br />",
-    "",
-    pic("sec-software", sec["software"]),
-    "",
 ]
-for key in ["placement-prep", "product-catalog", "hotel-rate-comparator", "olist"]:
-    parts += [pic(key, alts[key], links[key]), ""]
 
-parts += [
-    "<p>\n  Also on GitHub:\n"
-    f'  <a href="{REPO}study-assistant">study-assistant</a>, a React app that makes flashcards and quizzes from notes\n'
-    '  and checks every AI answer before showing it (<a href="https://study-assistant-rho-ten.vercel.app">live demo</a>),\n'
-    f'  and <a href="{REPO}tiny-reasoner">tiny-reasoner</a>, a 4.3M-parameter language model written from scratch in PyTorch.\n</p>',
-    "",
-    "<br />",
-    "",
-    pic("sec-embedded", sec["embedded"]),
-    "",
-]
-for key in ["rl-pid", "edgemind", "kestrel"]:
-    parts += [pic(key, alts[key], links[key]), ""]
 
+def group(section, keys, after=None):
+    global parts
+    parts += ["<br />", "", pic(f"sec-{section}", sec[section]), ""]
+    for key in keys:
+        parts += [pic(key, alts[key], links[key]), ""]
+    if after:
+        parts += [after, ""]
+
+
+group("embedded", ["rl-pid", "edgemind", "kestrel"])
+group("fullstack", ["placement-prep", "product-catalog", "hotel-rate-comparator"])
+group("ai", ["tiny-reasoner", "olist"],
+      "<p>\n  Also on GitHub:\n"
+      f'  <a href="{REPO}study-assistant">study-assistant</a>, a React app that makes flashcards and quizzes from notes\n'
+      '  and checks every AI answer before showing it (<a href="https://study-assistant-rho-ten.vercel.app">live demo</a>).\n</p>')
 parts += [
     "<br />",
     "",
@@ -65,8 +62,6 @@ parts += [
     pic("toolkit", data["toolkit"]["alt"]),
     "",
     "<br />",
-    "",
-    "<p>Open to software engineering internships and full-time roles.</p>",
     "",
     '<p><sub><code>git commit -m "final_v2_FINAL"</code></sub></p>',
     "",
